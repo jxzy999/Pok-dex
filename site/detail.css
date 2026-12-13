@@ -62,9 +62,9 @@
 .habitat { position:absolute; inset:-22px 0 -22px -30px; pointer-events:none; z-index:-1; background:center / cover no-repeat; overflow:hidden; }
 .habitat:not([data-scene]) { visibility:hidden; }
 .habitat::before,.habitat::after { content:""; position:absolute; inset:0; }
-.habitat::before { background:radial-gradient(ellipse at 50% 45%,#09132787 8%,#0913273d 62%,#0d17282e); }
+.habitat::before { background:radial-gradient(ellipse at 50% 44%,#fffbea33 5%,transparent 69%); }
 .habitat canvas { position:absolute; inset:0; width:100%; height:100%; }
-.habitat::after { background:linear-gradient(0deg,#101a29ed,transparent 29%,transparent 90%,#0d17283d),linear-gradient(270deg,#101a297a,transparent 17%); }
+.habitat::after { background:linear-gradient(0deg,#1b29412e,transparent 16%); }
 .habitat[data-scene]+.stage .dial { opacity:.32; }
 .studio .modes { background:#0a1220e6; box-shadow:0 4px 18px #0003; }
 .studio .art-note,.studio .unavailable { background:#0a1220df; border-radius:12px; padding:4px 10px; }
@@ -102,7 +102,7 @@
 .orbit::after { top:100%; width:4px; height:4px; }
 .artwork { width:100%; height:100%; position:absolute; inset:0; display:flex; justify-content:center; align-items:center; }
 .artwork figure { width:81%; margin:0; min-width:0; position:relative; }
-.artwork img { width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 0 2px #ffffffb0) drop-shadow(0 10px 10px #050d1c9e); }
+.artwork img { width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 1px 1px #fff8) drop-shadow(0 5px 4px #28345733); }
 #detail[data-mode=shiny] .dial { --accent:#ffdb70; --edge:#f8ad405c; --tint:#fbcf6028; }
 #detail[data-mode=shiny] .orbit { animation-duration:8s; }
 #detail[data-mode=compare] .dial { opacity:.17; }
@@ -222,7 +222,6 @@
   .identity .badge { min-width:43px; font-size:12px; padding:4px 8px; }
   .studio { padding:0; }
   .habitat { inset:-10px -19px -12px; }
-  .habitat::after { background:linear-gradient(0deg,#111a27ed,transparent 28%,transparent 88%,#111a2787); }
   .stage { width:min(100%,35dvh,330px); aspect-ratio:1.06; }
   #detail[data-mode=compare] .stage { width:100%; height:min(33dvh,310px,80vw); }
   #detail[data-mode=compare] .artwork figure { max-width:29dvh; }

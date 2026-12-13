@@ -518,7 +518,7 @@ function weather(ctx, scene, form) {
 export function mountScene(host, species, form) {
   const scene=sceneFor(species,form);
   host.dataset.scene=scene;
-  host.style.backgroundImage='url("scenes/'+scene+'.webp")';
+  host.style.backgroundImage='url("scenes/'+scene+'.webp?v=2")';
   const canvas=host.querySelector('canvas');
   const ctx=canvas.getContext('2d');
   if (!ctx) return () => {};
