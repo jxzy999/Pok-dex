@@ -57,8 +57,17 @@
 .identity [lang=en] { font-size:18px; font-weight:550; line-height:1.2; }
 .identity .badge { color:var(--type); background:color-mix(in srgb,var(--type) 13%,transparent); border:1px solid color-mix(in srgb,var(--type) 27%,transparent); }
 
-/* The two glowing arcs and orbit markers move independently of the portrait. */
-.studio { grid-area:studio; min-width:0; align-self:center; padding-right:28px; display:flex; flex-direction:column; align-items:center; }
+/* A still painting, moving weather, then the portrait. The controls are always above the scene. */
+.studio { grid-area:studio; min-width:0; position:relative; isolation:isolate; padding-right:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.habitat { position:absolute; inset:-22px 0 -22px -30px; pointer-events:none; z-index:-1; background:center / cover no-repeat; overflow:hidden; }
+.habitat:not([data-scene]) { visibility:hidden; }
+.habitat::before,.habitat::after { content:""; position:absolute; inset:0; }
+.habitat::before { background:radial-gradient(ellipse at 50% 45%,#09132787 8%,#0913273d 62%,#0d17282e); }
+.habitat canvas { position:absolute; inset:0; width:100%; height:100%; }
+.habitat::after { background:linear-gradient(0deg,#101a29ed,transparent 29%,transparent 90%,#0d17283d),linear-gradient(270deg,#101a297a,transparent 17%); }
+.habitat[data-scene]+.stage .dial { opacity:.32; }
+.studio .modes { background:#0a1220e6; box-shadow:0 4px 18px #0003; }
+.studio .art-note,.studio .unavailable { background:#0a1220df; border-radius:12px; padding:4px 10px; }
 .stage { width:100%; max-width:415px; aspect-ratio:1.08; position:relative; display:grid; place-items:center; }
 .dial { position:absolute; height:100%; aspect-ratio:1; pointer-events:none; mix-blend-mode:screen; }
 .dial::before,.dial::after,.ticks,.orbit { content:""; position:absolute; border-radius:50%; }
@@ -93,10 +102,10 @@
 .orbit::after { top:100%; width:4px; height:4px; }
 .artwork { width:100%; height:100%; position:absolute; inset:0; display:flex; justify-content:center; align-items:center; }
 .artwork figure { width:81%; margin:0; min-width:0; position:relative; }
-.artwork img { width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 10px 9px #050d1c70); }
+.artwork img { width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 0 2px #ffffffb0) drop-shadow(0 10px 10px #050d1c9e); }
 #detail[data-mode=shiny] .dial { --accent:#ffdb70; --edge:#f8ad405c; --tint:#fbcf6028; }
 #detail[data-mode=shiny] .orbit { animation-duration:8s; }
-#detail[data-mode=compare] .dial { opacity:.64; }
+#detail[data-mode=compare] .dial { opacity:.17; }
 #detail[data-mode=compare] .artwork { border-radius:50%; background:linear-gradient(90deg,transparent 49.75%,#ffffff45 50%,transparent 50.25%); }
 .artwork figcaption { display:flex; gap:4px; align-items:center; padding:3px 10px; border-radius:16px; background:#0a1423d9; font-size:13px; color:white; margin:auto; width:max-content; }
 .artwork figcaption svg { color:#ffdf72; width:15px; height:15px; }
@@ -174,6 +183,7 @@
 @media (min-width:761px) and (max-height:820px) {
   .dialog-head { padding-block:4px; }
   .entry { padding-block:14px; }
+  .habitat { inset-block:-14px; }
   .identity { padding-bottom:10px; gap:6px; }
   .form-picker { margin-bottom:10px; }
   .traits { margin:7px 0 9px; }
@@ -189,6 +199,7 @@
   #detailBody { padding-inline:19px; }
   .identity,.values { padding-left:19px; }
   .studio { padding-right:17px; }
+  .habitat { left:-19px; }
   .measurements dd { font-size:15px; }
   .traits { gap:4px 16px; }
   .path { gap:12px; }
@@ -210,6 +221,8 @@
   .identity .badges { flex-shrink:0; gap:5px; }
   .identity .badge { min-width:43px; font-size:12px; padding:4px 8px; }
   .studio { padding:0; }
+  .habitat { inset:-10px -19px -12px; }
+  .habitat::after { background:linear-gradient(0deg,#111a27ed,transparent 28%,transparent 88%,#111a2787); }
   .stage { width:min(100%,35dvh,330px); aspect-ratio:1.06; }
   #detail[data-mode=compare] .stage { width:100%; height:min(33dvh,310px,80vw); }
   #detail[data-mode=compare] .artwork figure { max-width:29dvh; }
@@ -236,6 +249,7 @@
 }
 @media (max-width:360px) {
   #detailBody { padding-inline:13px; }
+  .habitat { inset-inline:-13px; }
   .identity .badge { padding-inline:6px; }
   .measurements div+div { padding-left:3%; }
   .measurements dd { font-size:14px; }

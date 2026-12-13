@@ -5,6 +5,8 @@ cd /opt/niraya
 test -r releases/current/index.html
 test -s releases/current/dex.json
 test -s releases/current/forms.json
+test -s releases/current/habitats.js
+test "$(find releases/current/scenes -type f -name '*.webp' | wc -l)" = 45
 test "$(find releases/current/art -type f -name '*.webp' | wc -l)" = 1347
 test "$(find releases/current/shiny -type f -name '*.webp' | wc -l)" = 1340
 test ! -e /etc/cron.d/niraya
@@ -27,7 +29,7 @@ verify_http() {
     local item response
     response=$("${client[@]}" -o /dev/null -w '%{http_code} %{redirect_url}' http://niraya.top/dex.json)
     [[ "$response" == '308 https://niraya.top/dex.json' ]]
-    for item in index.html style.css detail.css app.js dex.json forms.json art/1.webp art/1025.webp art/10034.webp shiny/10034.webp valley.webp dial.webp; do
+    for item in index.html style.css detail.css app.js habitats.js dex.json forms.json art/1.webp art/1025.webp art/10034.webp shiny/10034.webp valley.webp dial.webp scenes/volcano.webp; do
         "${client[@]}" -f "https://niraya.top/$item" | cmp "releases/current/$item" -
     done
     [[ "$("${client[@]}" -o /dev/null -w '%{http_code}' https://niraya.top/nginx.conf)" == 404 ]]

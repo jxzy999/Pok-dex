@@ -185,6 +185,25 @@ const glow = [null, '#e4d8bf', '#ff8967', '#a3baff', '#de96ff', '#ffb376', '#e4c
   '#ff82b2', '#69ecf4', '#8795ff', '#c3abdc', '#ff98df'];
 const views = {normal:'普通', shiny:'异色', compare:'对比'};
 let forms, formsRequest, selected, mode;
+let sceneModule, unmountScene;
+
+function stopScene() {
+  unmountScene?.();
+  unmountScene = undefined;
+}
+detail.addEventListener('close', () => { if (!detail.open) stopScene(); });
+
+async function showScene(host, species, form) {
+  // No scene requests on the home screen. Ignore a slow import if the user moved on.
+  try {
+    sceneModule ??= import('./habitats.js');
+    const { mountScene } = await sceneModule;
+    if (detail.open && host.isConnected) unmountScene = mountScene(host, species, form);
+  } catch (error) {
+    sceneModule = undefined;
+    console.warn('场景加载失败，保留属性光环', error);
+  }
+}
 
 function formOptions(p, form) {
   const group = forms?.[p.id];
@@ -225,6 +244,7 @@ function detailMarkup(p, form) {
       ${badges(form, true)}
     </section>
     <section class="studio" aria-label="插画">
+      <div class="habitat" aria-hidden="true"><canvas></canvas></div>
       <div class="stage">
         <div class="dial" aria-hidden="true"><div class="orbit"></div><div class="ticks"></div></div>
         <div class="artwork" aria-live="polite">${artwork(p, form, mode)}</div>
@@ -261,10 +281,12 @@ function display(p, formId, view, keepPosition = false) {
   $('number').textContent = number(p);
   $('genus').textContent = p.genus;
   labelHeart($('like'), p);
+  stopScene();
   $('detailBody').innerHTML = detailMarkup(p, selected);
   $('wiki').href = 'https://wiki.52poke.com/wiki/' + encodeURIComponent(p.name);
   document.title = p.name + ' ' + number(p) + ' · Pokédex';
   if (!detail.open) detail.showModal();
+  showScene(detail.querySelector('.habitat'), p, selected);
   if (!keepPosition) detail.scrollTop = 0;
 }
 
