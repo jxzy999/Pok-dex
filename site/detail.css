@@ -59,7 +59,12 @@
 
 /* A still painting, moving weather, then the portrait. The controls are always above the scene. */
 .studio { grid-area:studio; min-width:0; position:relative; isolation:isolate; padding-right:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.habitat { position:absolute; inset:-22px 0 -22px -30px; pointer-events:none; z-index:-1; background:center / cover no-repeat; overflow:hidden; }
+.habitat {
+  position:absolute; inset:-22px 0 -22px -30px; pointer-events:none; z-index:-1; overflow:hidden;
+  /* Soften the darkest ink on the scenery without fading the portrait or weather. */
+  background:#424a54 center / cover no-repeat;
+  background-blend-mode:lighten;
+}
 .habitat:not([data-scene]) { visibility:hidden; }
 .habitat::before,.habitat::after { content:""; position:absolute; inset:0; }
 .habitat::before { background:radial-gradient(ellipse at 50% 44%,#fffbea33 5%,transparent 69%); }
