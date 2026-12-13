@@ -247,6 +247,10 @@ function detailMarkup(p, form) {
       <div class="habitat" aria-hidden="true"><canvas></canvas></div>
       <div class="stage">
         <div class="dial" aria-hidden="true"><div class="orbit"></div><div class="ticks"></div></div>
+        ${form.id === 6 ? `<button type="button" class="pose-control" aria-label="切换喷火龙动作">
+          <canvas width="768" height="768" aria-hidden="true"></canvas>
+          <span>${icon('dice')}换动作</span>
+        </button>` : ''}
         <div class="artwork" aria-live="polite">${artwork(p, form, mode)}</div>
       </div>
       <div class="modes" role="group" aria-label="插画模式">${buttons.join('')}</div>

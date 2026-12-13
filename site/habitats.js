@@ -525,6 +525,20 @@ export function mountScene(host, species, form) {
   const paint=weather(ctx,scene,form);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let visible=true, disposed=false, frame=0, last=0, elapsed=0;
+  const control=form.id===6 ? host.parentElement.querySelector('.pose-control') : null;
+  const dialog=control?.closest('dialog');
+  let player, requested=false;
+
+  // Share the weather clock so there are no extra timers when the card is hidden.
+  async function loadPlayer() {
+    requested=true;
+    try {
+      const { createPlayer }=await import('./charizard.js');
+      if (!disposed) player=createPlayer(control);
+    } catch (error) {
+      console.warn('动作加载失败，保留原插画',error);
+    }
+  }
 
   function resize() {
     if (disposed) return;
@@ -541,9 +555,14 @@ export function mountScene(host, species, form) {
     if (!last) last=now;
     const delta=now-last;
     if (delta>=1000/30-1) {
-      elapsed+=Math.min(100,delta)/1000;
+      const seconds=Math.min(100,delta)/1000;
+      elapsed+=seconds;
       last=now;
       paint(elapsed);
+      if (dialog?.dataset.mode==='normal') {
+        if (!requested) loadPlayer();
+        player?.(seconds);
+      }
     }
     frame=requestAnimationFrame(tick);
   }

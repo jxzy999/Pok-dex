@@ -107,7 +107,15 @@
 .orbit::after { top:100%; width:4px; height:4px; }
 .artwork { width:100%; height:100%; position:absolute; inset:0; display:flex; justify-content:center; align-items:center; }
 .artwork figure { width:81%; margin:0; min-width:0; position:relative; }
-.artwork img { width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 1px 1px #fff8) drop-shadow(0 5px 4px #28345733); }
+.artwork img,.pose-control canvas { width:100%; height:auto; display:block; object-fit:contain; filter:drop-shadow(0 1px 1px #fff8) drop-shadow(0 5px 4px #28345733); }
+.pose-control { display:none; position:absolute; inset:0; z-index:1; width:100%; border-radius:16px; }
+.pose-control canvas { width:90%; }
+.pose-control span { position:absolute; top:0; left:0; display:flex; align-items:center; gap:5px; background:#0a1423d9; color:white; border-radius:18px; padding:6px 11px; font-size:13px; }
+.pose-control .icon { width:16px; height:16px; color:var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  #detail[data-mode=normal] .pose-control[data-pose] { display:flex; }
+  #detail[data-mode=normal] .pose-control[data-pose]+.artwork { opacity:0; }
+}
 #detail[data-mode=shiny] .dial { --accent:#ffdb70; --edge:#f8ad405c; --tint:#fbcf6028; }
 #detail[data-mode=shiny] .orbit { animation-duration:8s; }
 #detail[data-mode=compare] .dial { opacity:.17; }
